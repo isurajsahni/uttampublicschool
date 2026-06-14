@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery — Uttam Public High School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="site-topbar"></div>
+<div id="site-navbar"></div>
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a><span>/</span>Gallery</div>
+    <h1>Photo Gallery</h1>
+    <p>A glimpse into the life, learning, and celebrations at Uttam Public High School</p>
+  </div>
+</section>
+
+<!-- ═══ FILTER TABS ═══ -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:40px" class="reveal">
+      <button class="btn btn--lime gallery-filter active" data-filter="all">All</button>
+      <button class="btn btn--outline-green gallery-filter" data-filter="campus">Campus</button>
+      <button class="btn btn--outline-green gallery-filter" data-filter="events">Events</button>
+      <button class="btn btn--outline-green gallery-filter" data-filter="sports">Sports</button>
+      <button class="btn btn--outline-green gallery-filter" data-filter="classroom">Classroom</button>
+      <button class="btn btn--outline-green gallery-filter" data-filter="celebrations">Celebrations</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item reveal" data-cat="campus"><img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=700&q=80" alt="School Building — Front View" loading="lazy"><div class="gallery-item-label">Campus</div></div>
+      <div class="gallery-item reveal" data-cat="classroom"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Smart Classroom in Action" loading="lazy"><div class="gallery-item-label">Classroom</div></div>
+      <div class="gallery-item reveal" data-cat="events"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=700&q=80" alt="Annual Day Celebration 2025" loading="lazy"><div class="gallery-item-label">Events</div></div>
+      <div class="gallery-item reveal" data-cat="sports"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=700&q=80" alt="Sports Day — Track Events" loading="lazy"><div class="gallery-item-label">Sports</div></div>
+      <div class="gallery-item reveal" data-cat="campus"><img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=80" alt="School Library" loading="lazy"><div class="gallery-item-label">Campus</div></div>
+      <div class="gallery-item reveal" data-cat="celebrations"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80" alt="Independence Day Parade" loading="lazy"><div class="gallery-item-label">Celebrations</div></div>
+      <div class="gallery-item reveal" data-cat="classroom"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=80" alt="Science Lab Experiment" loading="lazy"><div class="gallery-item-label">Classroom</div></div>
+      <div class="gallery-item reveal" data-cat="events"><img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=700&q=80" alt="Parent-Teacher Meeting" loading="lazy"><div class="gallery-item-label">Events</div></div>
+      <div class="gallery-item reveal" data-cat="sports"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=700&q=80" alt="Cricket Match — Inter-House" loading="lazy"><div class="gallery-item-label">Sports</div></div>
+      <div class="gallery-item reveal" data-cat="celebrations"><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=700&q=80" alt="Republic Day Programme" loading="lazy"><div class="gallery-item-label">Celebrations</div></div>
+      <div class="gallery-item reveal" data-cat="campus"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="Computer Laboratory" loading="lazy"><div class="gallery-item-label">Campus</div></div>
+      <div class="gallery-item reveal" data-cat="events"><img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=700&q=80" alt="Prize Distribution Ceremony" loading="lazy"><div class="gallery-item-label">Events</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container">
+    <div class="badge badge--light">Uttam Public School</div>
+    <h2>Want to Experience It <em>In Person?</em></h2>
+    <p>Schedule a campus tour and see our vibrant school life first-hand.</p>
+    <div class="cta-buttons">
+      <a href="contact.html" class="btn btn--lime">Book a Visit <span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    </div>
+    <div class="cta-note">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> PSEB Affiliated</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 20+ Years of Excellence</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 98% Board Results</span>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="shared.js"></script>
+<script>
+  // Gallery filter
+  document.querySelectorAll('.gallery-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-filter').forEach(b => { b.className = 'btn btn--outline-green gallery-filter'; });
+      btn.className = 'btn btn--lime gallery-filter active';
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.gallery-item').forEach(item => {
+        if (filter === 'all' || item.dataset.cat === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
