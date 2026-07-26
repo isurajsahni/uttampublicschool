@@ -154,6 +154,18 @@ function renderFooter() {
           </div>
         </div>
       </div>
+      <div class="footer-map">
+        <div class="footer-map-head">
+          <h4>${icons.pin} Find Us on the Map</h4>
+          <a href="https://www.google.com/maps/search/?api=1&query=Uttam+Public+High+School+Dhandra+Road+Ludhiana+Punjab+141013" target="_blank" rel="noopener">Get Directions ${icons.arrow}</a>
+        </div>
+        <div class="footer-map-frame">
+          <iframe
+            title="Location of Uttam Public High School on Google Maps"
+            src="https://www.google.com/maps?q=Uttam%20Public%20High%20School%2C%20Dhandra%20Road%2C%20Ludhiana%2C%20Punjab%20141013&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Uttam Public High School. All rights reserved.</span>
         <span>Affiliated to Punjab School Education Board (PSEB)</span>
@@ -213,38 +225,58 @@ function renderWhatsApp() {
   document.body.appendChild(a);
 }
 
-// ── Hero scroll-grow image ──
-function initHeroScroll() {
-  const frame = document.getElementById('heroMediaFrame');
-  if (!frame) return;
+// ── Hero background-image slider ──
+function initHeroSlider() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const slides = Array.from(hero.querySelectorAll('.hero-slide'));
+  if (slides.length < 2) return;
 
-  const minScale = 0.88, maxScale = 1, maxRadius = 24;
+  const dotsWrap = document.getElementById('heroDots');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) {
-    frame.style.setProperty('--hero-scale', '1');
-    frame.style.borderRadius = '0px';
-    return;
+  const INTERVAL = 4000;
+
+  // Preload each slide image so transitions don't flash
+  slides.forEach(s => {
+    const m = /url\(["']?(.*?)["']?\)/.exec(s.style.backgroundImage);
+    if (m) { const img = new Image(); img.src = m[1]; }
+  });
+
+  let index = slides.findIndex(s => s.classList.contains('is-active'));
+  if (index < 0) { index = 0; slides[0].classList.add('is-active'); }
+
+  const dots = slides.map((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hero-dot' + (i === index ? ' is-active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Show slide ${i + 1}`);
+    b.addEventListener('click', () => { go(i); restart(); });
+    if (dotsWrap) dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function go(next) {
+    next = (next + slides.length) % slides.length;
+    if (next === index) return;
+    slides[index].classList.remove('is-active');
+    if (dots[index]) dots[index].classList.remove('is-active');
+    index = next;
+    slides[index].classList.add('is-active');
+    if (dots[index]) dots[index].classList.add('is-active');
   }
 
-  let ticking = false;
-  function update() {
-    ticking = false;
-    const rect = frame.getBoundingClientRect();
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    // 0 when the frame's top sits at the bottom of the viewport,
-    // 1 once it has risen into the upper third of the screen.
-    const start = vh, end = vh * 0.32;
-    let p = (start - rect.top) / (start - end);
-    p = Math.max(0, Math.min(1, p));
-    frame.style.setProperty('--hero-scale', (minScale + (maxScale - minScale) * p).toFixed(4));
-    frame.style.borderRadius = (maxRadius * (1 - p)).toFixed(1) + 'px';
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  update();
+  let timer = null;
+  function start() { if (!reduce && timer === null) timer = setInterval(() => go(index + 1), INTERVAL); }
+  function stop() { if (timer !== null) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+
+  // Pause while hovering or when the tab is hidden
+  hero.addEventListener('mouseenter', stop);
+  hero.addEventListener('mouseleave', start);
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+
+  start();
 }
 
 // ── Init All ──
@@ -255,7 +287,7 @@ function initShared() {
   renderWhatsApp();
   initReveal();
   initCounters();
-  initHeroScroll();
+  initHeroSlider();
 }
 
 document.addEventListener('DOMContentLoaded', initShared);
