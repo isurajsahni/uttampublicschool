@@ -233,7 +233,6 @@ function initHeroSlider() {
   if (slides.length < 2) return;
 
   const dotsWrap = document.getElementById('heroDots');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const INTERVAL = 4000;
 
   // Preload each slide image so transitions don't flash
@@ -257,17 +256,14 @@ function initHeroSlider() {
   });
 
   function go(next) {
-    next = (next + slides.length) % slides.length;
-    if (next === index) return;
-    slides[index].classList.remove('is-active');
-    if (dots[index]) dots[index].classList.remove('is-active');
-    index = next;
-    slides[index].classList.add('is-active');
-    if (dots[index]) dots[index].classList.add('is-active');
+    index = (next + slides.length) % slides.length;
+    // enforce exactly one active slide/dot — self-correcting against any drift
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
   }
 
   let timer = null;
-  function start() { if (!reduce && timer === null) timer = setInterval(() => go(index + 1), INTERVAL); }
+  function start() { if (timer === null) timer = setInterval(() => go(index + 1), INTERVAL); }
   function stop() { if (timer !== null) { clearInterval(timer); timer = null; } }
   function restart() { stop(); start(); }
 
